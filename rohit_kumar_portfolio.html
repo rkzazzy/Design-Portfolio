@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohit Kumar — UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090909;--sur:#111;--s2:#161616;--bd:#1d1d1d;--bh:#2e2e2e;--tx:#e6e6e6;--mu:#555;--dm:#2a2a2a;--gr:#4ade80;--bl:#60a5fa;--am:#fbbf24;--mo:'IBM Plex Mono',monospace;--sa:'IBM Plex Sans',sans-serif}
+body{background:var(--bg);color:var(--tx);font-family:var(--sa);min-height:100vh;overflow-x:hidden}
+
+/* ── NAV ── */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:.5px solid var(--bd);position:sticky;top:0;background:rgba(9,9,9,.96);backdrop-filter:blur(12px);z-index:100}
+.logo{font-family:var(--mo);font-size:13px;letter-spacing:.05em;color:var(--tx);text-decoration:none}
+.logo span{color:var(--gr)}
+.nav-r{display:flex;gap:4px;align-items:center}
+.nb{font-family:var(--mo);font-size:11px;color:var(--mu);padding:6px 11px;border-radius:2px;text-decoration:none;letter-spacing:.05em;transition:all .15s}
+.nb:hover{color:var(--tx);background:var(--sur)}
+.avail{display:flex;align-items:center;gap:6px;font-family:var(--mo);font-size:11px;color:var(--gr);padding:5px 11px;border:.5px solid #4ade8028;border-radius:2px;margin-left:4px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ── CSS TARGET NAVIGATION ── */
+.pg{display:none}
+.pg:target{display:block}
+/* Default: show home when no hash */
+body:not(:has(.pg:target)) #pg-home,
+#pg-home:target{display:block}
+
+/* Nav active state via :target */
+body:not(:has(.pg:target)) .nb[href="#pg-home"],
+#pg-home:target ~ * .nb[href="#pg-home"],
+#pg-about:target ~ * .nb[href="#pg-about"],
+#pg-contact:target ~ * .nb[href="#pg-contact"]{color:var(--tx);background:var(--sur)}
+
+/* ── SHARED ── */
+.hero{padding:72px 32px 52px;max-width:880px}
+.eyebrow{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:22px;height:.5px;background:var(--dm);display:block;flex-shrink:0}
+.h1{font-size:48px;font-weight:300;line-height:1.08;letter-spacing:-.025em;margin-bottom:16px}
+.h1 strong{font-weight:500;display:block}.h1 em{font-style:normal;color:var(--mu)}
+.hero-bio{font-size:15px;color:#888;line-height:1.85;max-width:540px;margin-bottom:34px;font-weight:300}
+.hero-bio b{color:#aaa;font-weight:400}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.btn-p{font-family:var(--mo);font-size:12px;padding:10px 22px;background:var(--tx);color:var(--bg);text-decoration:none;display:inline-block;letter-spacing:.03em;transition:opacity .2s}
+.btn-p:hover{opacity:.85}
+.btn-g{font-family:var(--mo);font-size:12px;padding:10px 22px;background:transparent;color:var(--mu);border:.5px solid var(--bh);letter-spacing:.03em;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-g:hover{color:var(--tx);border-color:var(--tx)}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:56px}
+.pill{font-family:var(--mo);font-size:10px;color:var(--mu);padding:5px 11px;border:.5px solid var(--bd);letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:.5px solid var(--bd);border-bottom:.5px solid var(--bd);margin-bottom:56px}
+.stat{padding:18px 24px;border-right:.5px solid var(--bd)}.stat:last-child{border-right:none}
+.sv{font-family:var(--mo);font-size:22px;color:var(--tx);margin-bottom:4px}
+.sl{font-family:var(--mo);font-size:10px;color:var(--mu);letter-spacing:.07em;text-transform:uppercase}
+.sec-hdr{display:flex;justify-content:space-between;align-items:baseline;padding:0 32px;margin-bottom:16px}
+.sec-lbl{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase}
+.sec-cnt{font-family:var(--mo);font-size:11px;color:var(--dm)}
+.sec-note{font-family:var(--mo);font-size:10px;color:var(--mu);padding:10px 32px 20px;line-height:1.8;border-top:.5px solid var(--bd)}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid var(--bd)}
+.wc{border-right:.5px solid var(--bd);border-bottom:.5px solid var(--bd);padding:28px;position:relative;overflow:hidden;text-decoration:none;display:block;transition:background .18s}
+.wc:nth-child(even){border-right:none}
+.wc.full{grid-column:1/-1;border-right:none}
+.wc:hover{background:var(--sur)}
+.wc:hover .arr{opacity:1;transform:translate(0,0)}
+.wc-num{font-family:var(--mo);font-size:10px;color:var(--dm);margin-bottom:18px;letter-spacing:.05em}
+.vis{width:100%;aspect-ratio:16/8;background:var(--s2);border:.5px solid var(--bd);margin-bottom:18px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:10px;left:10px;font-family:var(--mo);font-size:9px;padding:3px 8px;border-radius:1px;letter-spacing:.04em;z-index:2}
+.b-hero{background:#4ade8018;color:var(--gr);border:.5px solid #4ade8035}
+.b-ai{background:#60a5fa15;color:var(--bl);border:.5px solid #60a5fa28}
+.b-dash{background:#fbbf2412;color:var(--am);border:.5px solid #fbbf2428}
+.b-cs{background:#a78bfa15;color:#a78bfa;border:.5px solid #a78bfa30}
+.wc-title{font-size:16px;font-weight:400;color:var(--tx);margin-bottom:8px;line-height:1.3}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-family:var(--mo);font-size:10px;color:var(--mu);padding:3px 7px;border:.5px solid var(--bd);letter-spacing:.03em}
+.wc-desc{font-size:13px;color:var(--mu);line-height:1.6}
+.arr{font-family:var(--mo);font-size:12px;color:var(--tx);position:absolute;top:24px;right:24px;opacity:0;transform:translate(-4px,4px);transition:all .2s}
+.footer{border-top:.5px solid var(--bd);padding:22px 32px;display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+.fl{font-family:var(--mo);font-size:11px;color:var(--dm)}
+.fr{display:flex;gap:14px}
+.flink{font-family:var(--mo);font-size:11px;color:var(--mu);text-decoration:none;transition:color .15s}
+.flink:hover{color:var(--tx)}
+
+/* vis components */
+.vg{display:grid;grid-template-columns:1fr 2fr;gap:5px;padding:12px;width:100%;height:100%}
+.vsb{display:flex;flex-direction:column;gap:3px}
+.vsi{height:18px;background:var(--dm);border-radius:1px}.vsi.g{background:#4ade8038}
+.vmain{display:flex;flex-direction:column;gap:4px}
+.vtop{height:14px;background:var(--dm);border-radius:1px}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1}
+.vcard{background:var(--dm);border-radius:1px;padding:5px}
+.vline{height:3px;background:var(--bh);border-radius:1px;margin-bottom:2px}.vline.g{background:#4ade8045}
+.vrisk{display:flex;flex-direction:column;gap:5px;padding:12px;width:100%}
+.vrrow{display:flex;align-items:center;gap:5px;padding:5px 7px;background:var(--dm);border-radius:1px}
+.vrrow.r{background:#e8484818;border:.5px solid #e8484835}
+.vrdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.vrline{flex:1;height:2px;background:var(--bh);border-radius:1px}
+.vtag{font-family:var(--mo);font-size:8px;padding:2px 5px;border-radius:1px}
+.hi{background:#e8484818;color:#f87171}.me{background:#fbbf2418;color:var(--am)}.lo{background:#4ade8018;color:var(--gr)}
+.vdash{display:flex;flex-direction:column;gap:5px;padding:12px;width:100%}
+.vkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.vkpi{background:var(--dm);border-radius:1px;padding:5px;text-align:center}
+.vkv{font-family:var(--mo);font-size:10px;color:var(--tx)}.vkl{font-family:var(--mo);font-size:6px;color:var(--mu);margin-top:1px}
+.vchart{display:flex;align-items:flex-end;gap:2px;min-height:44px;margin-top:4px}
+.vb{flex:1;background:var(--bh);min-height:3px;border-radius:1px 1px 0 0}.vb.hl{background:#60a5fa45}
+.vbench{display:flex;flex-direction:column;gap:5px;padding:12px;width:100%}
+.vtr{display:flex;gap:5px;align-items:center;padding:4px 0;border-bottom:.5px solid var(--bd)}
+.vtc{font-family:var(--mo);font-size:7px;color:var(--mu);flex:1;min-width:50px}
+.vtb{flex:2;height:3px;background:var(--dm);border-radius:1px}
+.vtf{height:100%;border-radius:1px}
+.vmargin{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:12px;width:100%}
+.vpie{width:52px;height:52px;border-radius:50%;background:conic-gradient(#60a5fa 0% 35%,#4ade80 35% 60%,var(--am) 60% 75%,var(--dm) 75% 100%)}
+.vleg{display:flex;flex-direction:column;gap:4px;justify-content:center}
+.vlegr{display:flex;align-items:center;gap:4px}
+.vlegdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.vlegl{font-family:var(--mo);font-size:7px;color:var(--mu)}
+
+/* ── ABOUT ── */
+.ab-wrap{display:grid;grid-template-columns:1.2fr 1fr;border-top:.5px solid var(--bd)}
+.ab-l{padding:52px 32px;border-right:.5px solid var(--bd)}
+.ab-r{padding:52px 32px}
+.ab-label{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.ab-p{font-size:15px;color:#888;line-height:1.9;margin-bottom:14px;font-weight:300}
+.ab-p b{color:#bbb;font-weight:400}
+.ab-hl{border-left:1.5px solid var(--gr);padding-left:14px;margin:20px 0}
+.ab-hl-t{font-family:var(--mo);font-size:12px;color:#777;line-height:1.8}
+.sk-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:.5px solid var(--bd)}
+.sk-n{font-family:var(--mo);font-size:11px;color:var(--mu)}
+.sk-bar{width:80px;height:1.5px;background:var(--bd)}
+.sk-fill{height:100%;background:var(--tx)}
+.tool-grid{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.ttag{font-family:var(--mo);font-size:10px;color:var(--mu);padding:4px 9px;border:.5px solid var(--bd)}
+.edu-item{padding:10px 0;border-bottom:.5px solid var(--bd)}
+.edu-title{font-family:var(--mo);font-size:12px;color:var(--tx);margin-bottom:3px}
+.edu-sub{font-family:var(--mo);font-size:10px;color:var(--mu);line-height:1.6}
+.cert-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:.5px solid var(--bd)}
+.cert-dot{width:6px;height:6px;border-radius:50%;background:var(--gr);margin-top:4px;flex-shrink:0}
+.cert-name{font-family:var(--mo);font-size:11px;color:var(--tx);margin-bottom:2px}
+.cert-meta{font-family:var(--mo);font-size:10px;color:var(--mu)}
+.hob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.hob-card{background:var(--sur);border:.5px solid var(--bd);padding:12px}
+.hob-t{font-size:13px;color:var(--tx);font-weight:400;margin-bottom:3px}
+.hob-d{font-size:12px;color:var(--mu);line-height:1.5}
+
+/* ── CONTACT ── */
+.ct-wrap{padding:68px 32px;max-width:640px}
+.ct-h{font-size:38px;font-weight:300;letter-spacing:-.02em;margin-bottom:24px;line-height:1.2}
+.ct-h em{font-style:normal;color:var(--mu)}
+.ct-p{font-size:14px;color:#888;line-height:1.9;margin-bottom:36px}
+.clink{border:.5px solid var(--bd);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;text-decoration:none;transition:all .2s}
+.clink:hover{border-color:var(--bh);background:var(--sur)}
+.clink-t{font-family:var(--mo);font-size:13px;color:var(--tx)}
+.clink-s{font-family:var(--mo);font-size:11px;color:var(--mu);margin-top:3px}
+.clink-r{font-family:var(--mo);font-size:14px;color:var(--mu)}
+
+/* ── CASE STUDY ── */
+.cs-hdr{padding:56px 32px 40px;border-bottom:.5px solid var(--bd);max-width:860px}
+.back-a{font-family:var(--mo);font-size:11px;color:var(--mu);display:inline-flex;align-items:center;gap:7px;margin-bottom:32px;text-decoration:none;transition:color .15s}
+.back-a:hover{color:var(--tx)}
+.cs-eye{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.cs-h1{font-size:38px;font-weight:300;letter-spacing:-.02em;line-height:1.2;margin-bottom:22px}
+.cs-meta{display:flex;gap:28px;flex-wrap:wrap}
+.cs-ml{font-family:var(--mo);font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.cs-mv{font-family:var(--mo);font-size:12px;color:var(--tx)}
+.cs-body{padding:44px 32px;max-width:860px}
+.cs-sec{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.cs-sec::after{content:'';flex:1;height:.5px;background:var(--bd)}
+.cs-txt{font-size:15px;font-weight:300;color:#888;line-height:1.9;margin-bottom:36px}
+.cs-ul{list-style:none;margin-bottom:36px}
+.cs-ul li{font-size:13px;color:#777;padding:8px 0;border-bottom:.5px solid var(--bd);display:flex;gap:10px;line-height:1.6}
+.cs-ul li::before{content:">";color:var(--dm);flex-shrink:0;font-family:var(--mo);font-size:11px;margin-top:2px}
+.cs-impact{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:36px}
+.ci{background:var(--sur);border:.5px solid var(--bd);padding:16px}
+.ci-v{font-family:var(--mo);font-size:20px;color:var(--tx);margin-bottom:4px}
+.ci-l{font-family:var(--mo);font-size:10px;color:var(--mu);line-height:1.5}
+.confid{border:.5px solid var(--bd);padding:18px 22px;background:var(--sur)}
+.confid-t{font-family:var(--mo);font-size:11px;color:var(--mu);line-height:1.7}
+.live-link{display:flex;align-items:center;justify-content:space-between;border:.5px solid var(--bh);padding:16px 20px;text-decoration:none;transition:all .2s;margin-bottom:36px}
+.live-link:hover{border-color:var(--tx);background:var(--sur)}
+.ll-t{font-family:var(--mo);font-size:13px;color:var(--tx)}
+.ll-s{font-family:var(--mo);font-size:11px;color:var(--mu);margin-top:3px}
+
+/* ── CSS TABS (radio button technique) ── */
+.proc-wrap{margin-top:48px;border-top:.5px solid var(--bd);padding-top:36px}
+.proc-title{font-family:var(--mo);font-size:11px;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.proc-title::after{content:'';flex:1;height:.5px;background:var(--bd)}
+.tab-radio{display:none}
+.proc-tabs{display:flex;overflow-x:auto;border-bottom:.5px solid var(--bd);margin-bottom:28px;scrollbar-width:none}
+.proc-tabs::-webkit-scrollbar{display:none}
+.pt{font-family:var(--mo);font-size:10px;color:var(--mu);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;letter-spacing:.04em;display:block}
+.pt:hover{color:var(--tx)}
+.pp{display:none}
+.pc{background:var(--sur);border:.5px solid var(--bd);padding:24px;margin-bottom:12px}
+.pc-hd{display:flex;gap:16px;margin-bottom:14px}
+.pc-num{font-family:var(--mo);font-size:11px;color:var(--gr);flex-shrink:0;margin-top:2px}
+.pc-ti{font-size:16px;font-weight:400;color:var(--tx);margin-bottom:3px}
+.pc-su{font-size:13px;color:var(--mu)}
+.pc-tx{font-size:14px;color:#888;line-height:1.85}
+.pc-tx b{color:#aaa;font-weight:400}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ic{background:var(--s2);border:.5px solid var(--bd);padding:14px}
+.ic-ico{font-size:14px;margin-bottom:7px}
+.ic-t{font-size:13px;color:var(--tx);font-weight:400;margin-bottom:4px}
+.ic-d{font-size:12px;color:var(--mu);line-height:1.5}
+.pg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.pgc{background:var(--s2);border:.5px solid var(--bd);padding:14px}
+.pgl{font-family:var(--mo);font-size:9px;color:var(--mu);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.pgi{font-size:12px;color:#888;line-height:1.85}
+.jflow{display:flex;overflow-x:auto;margin-top:12px;margin-bottom:12px}
+.js{flex:1;min-width:100px;padding:14px 12px;background:var(--s2);border:.5px solid var(--bd);border-right:none;position:relative}
+.js:last-child{border-right:.5px solid var(--bd)}
+.js-n{font-family:var(--mo);font-size:9px;color:var(--mu);margin-bottom:5px}
+.js-t{font-size:12px;color:var(--tx);font-weight:400;margin-bottom:5px;line-height:1.3}
+.js-d{font-size:11px;color:var(--mu);line-height:1.5}
+.js-ar{position:absolute;right:-7px;top:50%;transform:translateY(-50%);font-family:var(--mo);font-size:9px;color:var(--dm);z-index:3;background:var(--bg);padding:1px 0}
+.js.opp{background:#4ade8010;border-color:#4ade8030}.js.opp .js-t{color:var(--gr)}
+.js.bad{background:#e8484810;border-color:#e8484830}.js.bad .js-t{color:#f87171}
+.hmw-ul{list-style:none;margin-top:12px}
+.hmw-li{display:flex;gap:12px;padding:12px 0;border-bottom:.5px solid var(--bd);font-size:14px;color:#888;line-height:1.65;align-items:flex-start}
+.hmw-q{font-family:var(--mo);font-size:18px;color:var(--gr);flex-shrink:0;line-height:1;margin-top:-2px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fc{background:var(--s2);border:.5px solid var(--bd);padding:14px}
+.fc.d{background:#4ade8010;border-color:#4ade8035}
+.ft{font-family:var(--mo);font-size:9px;padding:3px 7px;display:inline-block;margin-bottom:9px}
+.ft-c{background:#60a5fa15;color:var(--bl);border:.5px solid #60a5fa25}
+.ft-d{background:#4ade8015;color:var(--gr);border:.5px solid #4ade8035}
+.fn{font-size:13px;color:var(--tx);font-weight:400;margin-bottom:4px}
+.fd{font-size:12px;color:var(--mu);line-height:1.5}
+.iag{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.iam{background:var(--s2);border:.5px solid var(--bd);padding:16px}
+.iam-ico{font-size:16px;margin-bottom:9px}
+.iam-n{font-size:13px;color:var(--tx);font-weight:400;margin-bottom:7px}
+.iam-i{font-size:11px;color:var(--mu);line-height:1.9}
+.diff-b{background:#4ade8010;border:.5px solid #4ade8035;padding:20px 24px;margin-top:16px;display:flex;gap:14px;align-items:flex-start}
+.diff-ico{font-size:16px;flex-shrink:0}
+.diff-t{font-size:14px;color:var(--gr);font-weight:400;margin-bottom:6px}
+.diff-d{font-size:13px;color:#888;line-height:1.7}
+.hl-b{border:.5px solid #4ade8035;padding:18px 22px;margin-top:10px}
+.note-lbl{font-family:var(--mo);font-size:10px;color:var(--mu);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase}
+
+/* CSS TABS: PrepMind (pm) */
+#pm1:checked ~ .pm-body .pm-p1,
+#pm2:checked ~ .pm-body .pm-p2,
+#pm3:checked ~ .pm-body .pm-p3,
+#pm4:checked ~ .pm-body .pm-p4,
+#pm5:checked ~ .pm-body .pm-p5,
+#pm6:checked ~ .pm-body .pm-p6,
+#pm7:checked ~ .pm-body .pm-p7,
+#pm8:checked ~ .pm-body .pm-p8{display:block}
+#pm1:checked ~ .pm-tabs label[for="pm1"],
+#pm2:checked ~ .pm-tabs label[for="pm2"],
+#pm3:checked ~ .pm-tabs label[for="pm3"],
+#pm4:checked ~ .pm-tabs label[for="pm4"],
+#pm5:checked ~ .pm-tabs label[for="pm5"],
+#pm6:checked ~ .pm-tabs label[for="pm6"],
+#pm7:checked ~ .pm-tabs label[for="pm7"],
+#pm8:checked ~ .pm-tabs label[for="pm8"]{color:var(--gr);border-bottom-color:var(--gr)}
+
+/* CSS TABS: Cent (ct) */
+#ct1:checked ~ .ct-tabs-row label[for="ct1"],
+#ct2:checked ~ .ct-tabs-row label[for="ct2"],
+#ct3:checked ~ .ct-tabs-row label[for="ct3"],
+#ct4:checked ~ .ct-tabs-row label[for="ct4"],
+#ct5:checked ~ .ct-tabs-row label[for="ct5"],
+#ct6:checked ~ .ct-tabs-row label[for="ct6"],
+#ct7:checked ~ .ct-tabs-row label[for="ct7"],
+#ct8:checked ~ .ct-tabs-row label[for="ct8"],
+#ct9:checked ~ .ct-tabs-row label[for="ct9"]{color:var(--gr);border-bottom-color:var(--gr)}
+#ct1:checked ~ .ct-body .ct-p1,
+#ct2:checked ~ .ct-body .ct-p2,
+#ct3:checked ~ .ct-body .ct-p3,
+#ct4:checked ~ .ct-body .ct-p4,
+#ct5:checked ~ .ct-body .ct-p5,
+#ct6:checked ~ .ct-body .ct-p6,
+#ct7:checked ~ .ct-body .ct-p7,
+#ct8:checked ~ .ct-body .ct-p8,
+#ct9:checked ~ .ct-body .ct-p9{display:block}
+
+@media(max-width:720px){
+  .h1{font-size:32px}.nav{padding:14px 18px}.hero{padding:44px 18px 32px}
+  .stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}
+  .wc.full{grid-column:auto}.ab-wrap{grid-template-columns:1fr}
+  .ab-l{border-right:none;border-bottom:.5px solid var(--bd)}
+  .cs-meta{gap:14px}.iag{grid-template-columns:1fr 1fr}
+  .ig,.pg3,.fg,.hob-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#pg-home">RK<span>.</span></a>
+  <div class="nav-r">
+    <a class="nb" href="#pg-home">work</a>
+    <a class="nb" href="#pg-about">about</a>
+    <a class="nb" href="#pg-contact">contact</a>
+    <div class="avail"><div class="dot"></div>open to work</div>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<section class="pg" id="pg-home">
+<div class="hero">
+  <div class="eyebrow">UX / Product Designer &middot; Noida, India</div>
+  <h1 class="h1"><strong>Rohit Kumar</strong><em>helps people understand<br>their data and act on it.</em></h1>
+  <p class="hero-bio">I am a UI/UX designer with 2.5 years at EY GDS, where I have mostly worked on <b>enterprise AI tools and dashboards</b> that help teams make faster decisions. I care a lot about reducing clutter and making sure the most important thing on a screen is actually the most visible thing.</p>
+  <div class="ctas">
+    <a class="btn-p" href="#pg-about">A bit about me</a>
+    <a class="btn-g" href="https://drive.google.com/uc?export=download&id=1g5me_1qHr996jOG0BN5aTpROABu9diXz" target="_blank">Download resume</a>
+  </div>
+  <div class="pills"><span class="pill">AI/GenAI UX</span><span class="pill">Dashboard design</span><span class="pill">Enterprise workflows</span><span class="pill">Decision-support UI</span><span class="pill">Design systems</span><span class="pill">Data visualisation</span></div>
+</div>
+<div class="stats">
+  <div class="stat"><div class="sv">2.5+</div><div class="sl">Years at EY GDS</div></div>
+  <div class="stat"><div class="sv">8+</div><div class="sl">Products worked on</div></div>
+  <div class="stat"><div class="sv">GenAI</div><div class="sl">Primary domain</div></div>
+  <div class="stat"><div class="sv">PrepMind</div><div class="sl">Personal project</div></div>
+</div>
+<div class="sec-hdr"><span class="sec-lbl">UX Case Studies</span><span class="sec-cnt">02 personal projects</span></div>
+<div class="grid">
+  <a class="wc" href="#cs-prepmind">
+    <div class="wc-num">CS 01 &middot; Personal project</div>
+    <div class="vis"><div class="badge b-cs">Case study</div>
+      <div class="vg"><div class="vsb"><div class="vsi"></div><div class="vsi g"></div><div class="vsi"></div><div class="vsi g"></div><div class="vsi"></div></div>
+      <div class="vmain"><div class="vtop"></div><div class="vcards"><div class="vcard"><div class="vline g"></div><div class="vline"></div></div><div class="vcard"><div class="vline"></div><div class="vline g"></div></div><div class="vcard"><div class="vline g"></div><div class="vline"></div></div><div class="vcard"><div class="vline"></div><div class="vline"></div></div></div></div></div>
+    </div>
+    <div class="wc-title">PrepMind &mdash; MBA Prep Platform</div>
+    <div class="tags"><span class="tag">UX Research</span><span class="tag">IA</span><span class="tag">Wellbeing UX</span><span class="tag">Figma</span></div>
+    <div class="wc-desc">Wellbeing-focused MBA exam prep platform I designed from scratch. Restructuring the IA cut navigation complexity by around 30% and noticeably reduced the feeling of overwhelm during study sessions.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+  <a class="wc" href="#cs-cent">
+    <div class="wc-num">CS 02 &middot; Concept project</div>
+    <div class="vis"><div class="badge b-cs">Case study</div>
+      <div style="padding:12px;width:100%;display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dm);border-radius:2px">
+          <div style="width:26px;height:26px;border-radius:50%;background:#4ade8020;border:.5px solid #4ade8040;display:flex;align-items:center;justify-content:center;font-family:var(--mo);font-size:9px;color:var(--gr);flex-shrink:0">&#162;</div>
+          <div style="flex:1"><div style="height:3px;background:#4ade8040;border-radius:1px;margin-bottom:3px;width:60%"></div><div style="height:2px;background:var(--bh);border-radius:1px;width:40%"></div></div>
+          <div style="font-family:var(--mo);font-size:8px;color:var(--gr)">&#8595;18%</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+          <div style="background:var(--dm);border-radius:1px;padding:6px;text-align:center"><div style="font-family:var(--mo);font-size:9px;color:var(--tx)">&#8377;12.4k</div><div style="font-family:var(--mo);font-size:6px;color:var(--mu);margin-top:2px">spent</div></div>
+          <div style="background:#4ade8015;border:.5px solid #4ade8030;border-radius:1px;padding:6px;text-align:center"><div style="font-family:var(--mo);font-size:9px;color:var(--gr)">82%</div><div style="font-family:var(--mo);font-size:6px;color:var(--mu);margin-top:2px">on track</div></div>
+          <div style="background:var(--dm);border-radius:1px;padding:6px;text-align:center"><div style="font-family:var(--mo);font-size:9px;color:var(--tx)">&#8377;3.6k</div><div style="font-family:var(--mo);font-size:6px;color:var(--mu);margin-top:2px">left</div></div>
+        </div>
+        <div style="background:var(--dm);border-radius:1px;padding:6px;display:flex;align-items:center;gap:6px">
+          <div style="width:5px;height:5px;border-radius:50%;background:#60a5fa;flex-shrink:0"></div>
+          <div style="flex:1;height:2px;background:#60a5fa30;border-radius:1px"></div>
+          <div style="font-family:var(--mo);font-size:7px;color:var(--mu)">Swiggy &middot; Food</div>
+          <div style="font-family:var(--mo);font-size:8px;color:var(--tx)">&#8377;340</div>
+        </div>
+        <div style="background:var(--dm);border-radius:1px;padding:6px;display:flex;align-items:center;gap:6px">
+          <div style="width:5px;height:5px;border-radius:50%;background:var(--am);flex-shrink:0"></div>
+          <div style="flex:1;height:2px;background:#fbbf2430;border-radius:1px"></div>
+          <div style="font-family:var(--mo);font-size:7px;color:var(--mu)">Uber &middot; Travel</div>
+          <div style="font-family:var(--mo);font-size:8px;color:var(--tx)">&#8377;185</div>
+        </div>
+      </div>
+    </div>
+    <div class="wc-title">Cent &mdash; Financial Management App</div>
+    <div class="tags"><span class="tag">AI UX</span><span class="tag">FinTech</span><span class="tag">India</span><span class="tag">Concept</span></div>
+    <div class="wc-desc">An AI-powered expense tracker built for how India actually pays. Real-time UPI and SMS detection, 1-tap categorisation from the notification itself, and an AI that learns your habits so eventually you do not have to do anything at all.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+</div>
+<div class="sec-hdr" style="margin-top:40px"><span class="sec-lbl">Office Projects</span><span class="sec-cnt">05 projects &middot; EY GDS</span></div>
+<div class="sec-note">These are projects I worked on at EY GDS between 2023 and now. Most are internal or client-facing enterprise tools so I cannot share screens publicly, but I am happy to walk through any of them over a call.</div>
+<div class="grid">
+  <a class="wc" href="#cs-ey0">
+    <div class="wc-num">01 / 05 &middot; EY GDS</div>
+    <div class="vis"><div class="badge b-hero">&#9733; Highlight</div>
+      <div class="vg"><div class="vsb"><div class="vsi"></div><div class="vsi g"></div><div class="vsi"></div><div class="vsi"></div><div class="vsi"></div></div>
+      <div class="vmain"><div class="vtop"></div><div class="vcards"><div class="vcard"><div class="vline g"></div><div class="vline"></div></div><div class="vcard"><div class="vline"></div><div class="vline g"></div></div><div class="vcard"><div class="vline g"></div><div class="vline"></div></div><div class="vcard"><div class="vline"></div><div class="vline"></div></div></div></div></div>
+    </div>
+    <div class="wc-title">GenAI Product Suite</div>
+    <div class="tags"><span class="tag">AI/UX</span><span class="tag">Enterprise</span><span class="tag">5 tools</span></div>
+    <div class="wc-desc">Five AI tools built for enterprise consulting workflows. The tricky part was designing around AI-generated outputs where the user needed to trust what they were seeing.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+  <a class="wc" href="#cs-ey1">
+    <div class="wc-num">02 / 05 &middot; EY GDS</div>
+    <div class="vis"><div class="badge b-ai">AI Tool</div>
+      <div class="vrisk">
+        <div class="vrrow r"><div class="vrdot" style="background:#f87171"></div><div class="vrline" style="background:#f8717125"></div><span class="vtag hi">High risk</span></div>
+        <div class="vrrow r" style="opacity:.65"><div class="vrdot" style="background:#f87171"></div><div class="vrline"></div><span class="vtag hi">High risk</span></div>
+        <div class="vrrow"><div class="vrdot" style="background:var(--am)"></div><div class="vrline"></div><span class="vtag me">Medium</span></div>
+        <div class="vrrow"><div class="vrdot" style="background:var(--gr)"></div><div class="vrline"></div><span class="vtag lo">Low</span></div>
+      </div>
+    </div>
+    <div class="wc-title">Health Claims STP Agent</div>
+    <div class="tags"><span class="tag">AI Tool</span><span class="tag">Healthcare</span><span class="tag">Risk UX</span></div>
+    <div class="wc-desc">Insurance claims reviewers deal with massive volume every day. I made sure the high-risk claims are impossible to miss and the next action is obvious without needing to read everything.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+  <a class="wc" href="#cs-ey2">
+    <div class="wc-num">03 / 05 &middot; EY GDS</div>
+    <div class="vis"><div class="badge b-dash">Dashboard</div>
+      <div class="vdash">
+        <div class="vkpis"><div class="vkpi"><div class="vkv">+18%</div><div class="vkl">Revenue</div></div><div class="vkpi"><div class="vkv">92%</div><div class="vkl">Retention</div></div><div class="vkpi"><div class="vkv">3.2x</div><div class="vkl">ROI</div></div></div>
+        <div class="vchart"><div class="vb" style="height:40%"></div><div class="vb" style="height:55%"></div><div class="vb hl" style="height:70%"></div><div class="vb" style="height:50%"></div><div class="vb hl" style="height:85%"></div><div class="vb" style="height:60%"></div><div class="vb hl" style="height:95%"></div></div>
+      </div>
+    </div>
+    <div class="wc-title">Sales Dashboard &mdash; CPG</div>
+    <div class="tags"><span class="tag">Analytics</span><span class="tag">Cohort UX</span><span class="tag">KPI design</span></div>
+    <div class="wc-desc">A CPG sales dashboard for field reps and strategy teams. These two groups look at the same data very differently, so figuring out the right hierarchy for both took a lot of iteration.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+  <a class="wc" href="#cs-ey3">
+    <div class="wc-num">04 / 05 &middot; EY GDS</div>
+    <div class="vis"><div class="vbench">
+      <div class="vtr"><span class="vtc">Engagement</span><div class="vtb"><div class="vtf" style="width:82%;background:#60a5fa40"></div></div></div>
+      <div class="vtr"><span class="vtc">File access</span><div class="vtb"><div class="vtf" style="width:64%;background:#4ade8040"></div></div></div>
+      <div class="vtr"><span class="vtc">Workflow</span><div class="vtb"><div class="vtf" style="width:91%;background:#fbbf2440"></div></div></div>
+      <div class="vtr"><span class="vtc">Data clarity</span><div class="vtb"><div class="vtf" style="width:73%;background:#60a5fa40"></div></div></div>
+    </div></div>
+    <div class="wc-title">Benchmarking Tool</div>
+    <div class="tags"><span class="tag">Enterprise</span><span class="tag">Data UX</span><span class="tag">Workflow</span></div>
+    <div class="wc-desc">Data was technically accessible but practically hard to use. I rebuilt the IA and added access-controlled uploads to get users from seeing data to acting on it with far fewer steps.</div>
+    <div class="arr">&#8599;</div>
+  </a>
+  <a class="wc full" href="#cs-ey4">
+    <div class="wc-num">05 / 05 &middot; EY GDS</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center">
+      <div>
+        <div class="wc-title" style="font-size:19px;margin-bottom:10px">Margin &amp; Portfolio Analysis Tool</div>
+        <div class="tags"><span class="tag">Finance UX</span><span class="tag">KPI dashboards</span><span class="tag">Multi-BU</span></div>
+        <div class="wc-desc" style="margin-top:10px">Cross-business-unit margin tracking at CFO level. When you have multiple business units and overhead allocations to compare, tables alone do not cut it.</div>
+      </div>
+      <div class="vis" style="margin:0"><div class="vmargin">
+        <div style="display:flex;align-items:center;justify-content:center"><div class="vpie"></div></div>
+        <div class="vleg">
+          <div class="vlegr"><div class="vlegdot" style="background:#60a5fa"></div><span class="vlegl">Unit A 35%</span></div>
+          <div class="vlegr"><div class="vlegdot" style="background:#4ade80"></div><span class="vlegl">Unit B 25%</span></div>
+          <div class="vlegr"><div class="vlegdot" style="background:var(--am)"></div><span class="vlegl">Overhead 15%</span></div>
+          <div class="vlegr"><div class="vlegdot" style="background:var(--dm)"></div><span class="vlegl">Other 25%</span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="arr">&#8599;</div>
+  </a>
+</div>
+<div class="footer">
+  <div class="fl">2026 &middot; Rohit Kumar &middot; Noida, India</div>
+  <div class="fr">
+    <a class="flink" href="https://www.linkedin.com/in/rohit-kumar-830b7a229/" target="_blank">LinkedIn</a>
+    <a class="flink" href="https://drive.google.com/uc?export=download&id=1g5me_1qHr996jOG0BN5aTpROABu9diXz" target="_blank">Resume</a>
+    <a class="flink" href="#pg-contact">Contact</a>
+  </div>
+</div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="pg" id="pg-about">
+<div class="ab-wrap">
+  <div class="ab-l">
+    <div class="ab-label">About Rohit</div>
+    <p class="ab-p">I am a UI/UX designer at EY GDS in Noida, where I have spent the last 2.5 years working on enterprise products &mdash; mostly AI tools, dashboards, and internal platforms used by consulting teams. It is the kind of work where the data is complex and the users are busy, which I genuinely enjoy figuring out.</p>
+    <p class="ab-p">My degree is actually in <b>mechanical engineering from NIT Kurukshetra</b>, which sounds unrelated but it shaped how I think. Engineering taught me to understand systems before touching solutions, and that is still how I approach design problems today.</p>
+    <div class="ab-hl">
+      <div class="ab-hl-t">
+        I am a detail person. I notice when padding is off by 2px.<br>
+        I prototype until it feels right, not just until it looks right.<br>
+        I always ask what the user is supposed to do next.<br>
+        I would rather simplify a flow than add a tooltip explaining it.
+      </div>
+    </div>
+    <p class="ab-p">Outside of work, I travel whenever I can, I have been watching anime for years (used to make edits too, which is how I got into video editing), and I spend time in After Effects and Premiere Pro just for fun.</p>
+    <div class="ab-label" style="margin-top:30px">Hobbies</div>
+    <div class="hob-grid">
+      <div class="hob-card"><div class="hob-t">&#9992; Travel</div><div class="hob-d">New places genuinely change how I see design problems.</div></div>
+      <div class="hob-card"><div class="hob-t">&#9675; Anime</div><div class="hob-d">Been watching for years. Anime edits got me into After Effects first.</div></div>
+      <div class="hob-card"><div class="hob-t">&#9654; Video editing</div><div class="hob-d">After Effects and Premiere Pro, mostly for personal projects.</div></div>
+      <div class="hob-card"><div class="hob-t">&#11042; Prototyping</div><div class="hob-d">I have a hard time calling something done until it is fully interactive.</div></div>
+    </div>
+  </div>
+  <div class="ab-r">
+    <div class="ab-label">Skills</div>
+    <div class="sk-row"><span class="sk-n">Dashboard and analytics UX</span><div class="sk-bar"><div class="sk-fill" style="width:96%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">AI and GenAI product design</span><div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">UX strategy and IA</span><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Wireframing and prototyping</span><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Interaction design</span><div class="sk-bar"><div class="sk-fill" style="width:87%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Design systems</span><div class="sk-bar"><div class="sk-fill" style="width:83%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Usability testing</span><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Data visualisation</span><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+    <div class="sk-row"><span class="sk-n">Motion and video editing</span><div class="sk-bar"><div class="sk-fill" style="width:78%"></div></div></div>
+    <div class="ab-label" style="margin-top:24px">Tools</div>
+    <div class="tool-grid"><span class="ttag">Figma</span><span class="ttag">FigJam</span><span class="ttag">Adobe XD</span><span class="ttag">Photoshop</span><span class="ttag">After Effects</span><span class="ttag">Premiere Pro</span><span class="ttag">Miro</span><span class="ttag">Notion</span></div>
+    <div class="ab-label" style="margin-top:24px">Education</div>
+    <div class="edu-item"><div class="edu-title">B.Tech &mdash; Mechanical Engineering</div><div class="edu-sub">NIT Kurukshetra &middot; 8.16 CGPA &middot; 2019&ndash;2023</div></div>
+    <div class="edu-item"><div class="edu-title">Class 12th &mdash; CBSE</div><div class="edu-sub">Bharti Public School, Narnaul &middot; 86% &middot; 2019</div></div>
+    <div class="edu-item"><div class="edu-title">Class 10th &mdash; CBSE</div><div class="edu-sub">Bharti Public School, Narnaul &middot; 9.8 CGPA &middot; 2017</div></div>
+    <div class="ab-label" style="margin-top:24px">Certifications</div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Figma UI UX Design Advanced</div><div class="cert-meta">Daniel Walter Scott, Udemy &middot; Apr 2025</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Design Thinking with ChatGPT</div><div class="cert-meta">SeaportAi, Udemy &middot; Feb 2025</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Design Principles: an Introduction</div><div class="cert-meta">UC San Diego, Coursera &middot; Feb 2025</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">UX Design Fundamentals</div><div class="cert-meta">Joe Natoli, Udemy &middot; Sep 2024</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Figma UI UX Design Essentials</div><div class="cert-meta">Daniel Walter Scott, Udemy &middot; Mar 2024</div></div></div>
+  </div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar &middot; Noida</div><div class="fr"><a class="flink" href="#pg-contact">Get in touch</a></div></div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="pg" id="pg-contact">
+<div class="ct-wrap">
+  <div class="ab-label">Contact</div>
+  <h2 class="ct-h">Always up for<br><em>good design conversations.</em></h2>
+  <p class="ct-p">I am based in Noida and currently open to new opportunities. Whether it is a role, a collaboration, or just a conversation about design, feel free to reach out. I try to get back within a day.</p>
+  <a class="clink" href="mailto:kumarrohit9492@gmail.com"><div><div class="clink-t">kumarrohit9492@gmail.com</div><div class="clink-s">Email &mdash; best way to reach me</div></div><div class="clink-r">&#8594;</div></a>
+  <a class="clink" href="https://www.linkedin.com/in/rohit-kumar-830b7a229/" target="_blank"><div><div class="clink-t">LinkedIn</div><div class="clink-s">linkedin.com/in/rohit-kumar-830b7a229</div></div><div class="clink-r">&#8599;</div></a>
+  <a class="clink" href="tel:+919728859492"><div><div class="clink-t">+91 97288 59492</div><div class="clink-s">Phone / WhatsApp</div></div><div class="clink-r">&#8594;</div></a>
+  <a class="clink" href="https://drive.google.com/uc?export=download&id=1g5me_1qHr996jOG0BN5aTpROABu9diXz" target="_blank"><div><div class="clink-t">Resume / CV</div><div class="clink-s">Download PDF</div></div><div class="clink-r">&#8595;</div></a>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<!-- ═══ CS: PREPMIND ═══ -->
+<section class="pg" id="cs-prepmind">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">Case Study 01 &middot; Personal project</div>
+  <h1 class="cs-h1">PrepMind &mdash; MBA Prep Platform</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">UX Research, IA, Product Thinking</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, ChatGPT, Google Forms</div></div>
+    <div><div class="cs-ml">Project</div><div class="cs-mv">Personal project</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">PrepMind is a personal project I have been working on. An MBA exam prep platform designed around the idea that studying is stressful enough without the app adding to it. Most prep platforms throw everything at you at once. I wanted to design something that felt more like a structured plan than a content dump.</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>Started with user research using Google Forms and interviews to understand how people actually feel when preparing for MBA exams</li>
+    <li>Redesigned the information architecture from scratch, cutting navigation complexity by around 30% in usability testing</li>
+    <li>The study planner was the hardest part to get right because it needed to be structured enough to feel reliable but flexible enough not to feel rigid</li>
+    <li>Used ChatGPT to help synthesise research notes and frame problem statements</li>
+    <li>The platform covers four main areas: diagnostic tests, study planning, mock exams, and analytics, each feeling connected rather than separate</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">30%</div><div class="ci-l">Less navigation<br>complexity</div></div>
+    <div class="ci"><div class="ci-v">40%</div><div class="ci-l">Less decision<br>fatigue reported</div></div>
+    <div class="ci"><div class="ci-v">4 modules</div><div class="ci-l">One connected<br>platform</div></div>
+  </div>
+  <div class="cs-sec">Live prototype</div>
+  <a class="live-link" href="https://www.figma.com/make/y1xvBwqB6UGo0NLLwBEyMm/High-Fidelity-Web-App-UI?fullscreen=1&t=pelUJJdaTKmNCZyH-1" target="_blank">
+    <div><div class="ll-t">View prototype in Figma &#8599;</div><div class="ll-s">High fidelity web app UI</div></div>
+    <div style="font-family:var(--mo);font-size:14px;color:var(--mu)">&#8599;</div>
+  </a>
+
+  <!-- PREPMIND TABS (pure CSS, radio buttons) -->
+  <input class="tab-radio" type="radio" name="pm" id="pm1" checked>
+  <input class="tab-radio" type="radio" name="pm" id="pm2">
+  <input class="tab-radio" type="radio" name="pm" id="pm3">
+  <input class="tab-radio" type="radio" name="pm" id="pm4">
+  <input class="tab-radio" type="radio" name="pm" id="pm5">
+  <input class="tab-radio" type="radio" name="pm" id="pm6">
+  <input class="tab-radio" type="radio" name="pm" id="pm7">
+  <input class="tab-radio" type="radio" name="pm" id="pm8">
+  <div class="proc-wrap">
+    <div class="proc-title">UX thinking process</div>
+    <div class="proc-tabs pm-tabs">
+      <label class="pt" for="pm1">Introduction</label>
+      <label class="pt" for="pm2">Problem</label>
+      <label class="pt" for="pm3">Research</label>
+      <label class="pt" for="pm4">Persona</label>
+      <label class="pt" for="pm5">User journey</label>
+      <label class="pt" for="pm6">HMW</label>
+      <label class="pt" for="pm7">Features</label>
+      <label class="pt" for="pm8">IA</label>
+    </div>
+    <div class="pm-body">
+      <div class="pp pm-p1">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">01</div><div><div class="pc-ti">Introduction</div><div class="pc-su">What this project is and why it exists</div></div></div>
+        <p class="pc-tx">PrepMind is a mental-wellbeing-first MBA exam preparation platform. Most prep platforms give you content and leave you to figure out the rest. I wanted to design something that actively reduces the stress of preparation, not just the academic difficulty.</p>
+        <p class="pc-tx" style="margin-top:12px">The goal was simple: help aspirants prepare consistently without burning out. <b>The differentiator is the wellbeing layer</b> &mdash; 1-on-1 mentor access and therapy sessions built directly into the product. No other coaching platform does this.</p></div>
+        <div class="diff-b"><div class="diff-ico">&#9733;</div><div><div class="diff-t">What makes PrepMind different</div><div class="diff-d">Every other CAT platform focuses entirely on content volume. PrepMind is the first to treat mental wellbeing as a core product feature, with 1-on-1 mentoring and therapy sessions built into the main experience.</div></div></div>
+      </div>
+      <div class="pp pm-p2">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">02</div><div><div class="pc-ti">Problem</div><div class="pc-su">What MBA aspirants actually go through</div></div></div>
+        <p class="pc-tx">The problem is not that students do not have enough resources. It is that they have too many, with no structure to use them, and no support when things get hard mentally.</p></div>
+        <div class="ig">
+          <div class="ic"><div class="ic-ico">&#128218;</div><div class="ic-t">Resource overwhelm</div><div class="ic-d">Too many books, courses, YouTube channels. No clarity on what to do first or what to skip.</div></div>
+          <div class="ic"><div class="ic-ico">&#128197;</div><div class="ic-t">No structured plan</div><div class="ic-d">Most students start strong but lose direction within weeks because there is no daily guide.</div></div>
+          <div class="ic"><div class="ic-ico">&#129327;</div><div class="ic-t">Decision fatigue</div><div class="ic-d">Deciding what to study, when, and for how long every single day is exhausting.</div></div>
+          <div class="ic"><div class="ic-ico">&#128293;</div><div class="ic-t">Anxiety and burnout</div><div class="ic-d">Emotional difficulty during prep is just as real as academic difficulty. Platforms ignore this entirely.</div></div>
+        </div>
+        <div class="hl-b"><p class="pc-tx" style="color:var(--gr)">Design challenge: How might we create a structured, low-stress preparation system that improves consistency without overwhelming users?</p></div>
+      </div>
+      <div class="pp pm-p3">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">03</div><div><div class="pc-ti">Research</div><div class="pc-su">Surveys and behavioural analysis</div></div></div>
+        <p class="pc-tx">I ran a survey targeting CAT and MBA aspirants at different stages of preparation. The goal was to understand not just what they needed academically, but what made them quit or slow down.</p></div>
+        <div class="ig">
+          <div class="ic"><div class="ic-ico">&#128201;</div><div class="ic-t">Motivation drop</div><div class="ic-d">Users feel lost after the initial excitement wears off, usually within the first few weeks.</div></div>
+          <div class="ic"><div class="ic-ico">&#128260;</div><div class="ic-t">Inconsistency</div><div class="ic-d">The absence of a daily structure is the biggest driver of inconsistency, not lack of intent.</div></div>
+          <div class="ic"><div class="ic-ico">&#9889;</div><div class="ic-t">Feature overload backfires</div><div class="ic-d">More features and tools increased anxiety. Users want guidance, not options.</div></div>
+          <div class="ic"><div class="ic-ico">&#128172;</div><div class="ic-t">Emotional burnout</div><div class="ic-d">Students rated emotional difficulty on par with academic difficulty, but no platform addresses it.</div></div>
+        </div>
+      </div>
+      <div class="pp pm-p4">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">04</div><div><div class="pc-ti">User persona</div><div class="pc-su">Who I was designing for</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">Based on research, a primary persona emerged: non-engineers with strong verbal skills, struggling with quant confidence and study consistency.</p>
+        <div class="pg3">
+          <div class="pgc"><div class="pgl">Background</div><div class="pgi">Rohit, 23<br>Non-engineer<br>Preparing for CAT 2026<br>Working and studying</div></div>
+          <div class="pgc"><div class="pgl">Goals</div><div class="pgi">Score 95+ percentile<br>Stay consistent<br>Avoid burnout<br>Build quant confidence</div></div>
+          <div class="pgc" style="border-color:#e8484830;background:#e8484810"><div class="pgl" style="color:#f87171">Pain points</div><div class="pgi" style="color:#888">Quant anxiety<br>Overthinking plans<br>Hard to stick to schedule<br>Too many choices</div></div>
+        </div></div>
+        <div class="pc" style="margin-top:0"><p class="pc-tx">Rohit is strong in verbal but loses confidence the moment quant appears. He is not lazy, he overthinks and gets paralysed by choice. He needs the app to tell him exactly what to do today, not give him another menu to navigate.</p></div>
+      </div>
+      <div class="pp pm-p5">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">05</div><div><div class="pc-ti">User journey</div><div class="pc-su">How a typical aspirant moves through preparation</div></div></div>
+        <p class="pc-tx" style="margin-bottom:16px">Mapping the journey revealed that the problem is not at the start. Aspirants begin motivated. The real friction points are in the middle stages, where structure breaks down and emotional difficulty sets in.</p></div>
+        <div class="jflow">
+          <div class="js"><div class="js-n">Stage 1</div><div class="js-t">Motivation</div><div class="js-d">High energy. Enrols in courses, buys books.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Stage 2</div><div class="js-t">Overload</div><div class="js-d">Too much content. Unsure what to prioritise.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Stage 3</div><div class="js-t">Confusion</div><div class="js-d">Makes and breaks study plans repeatedly.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Stage 4</div><div class="js-t">Inconsistency</div><div class="js-d">Miss days, guilt builds, momentum drops.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Stage 5</div><div class="js-t">Burnout</div><div class="js-d">Either quits or pushes through alone.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js opp"><div class="js-n">Opportunity</div><div class="js-t">Intervention</div><div class="js-d">Introduce structure and reduce decisions at every stage.</div></div>
+        </div>
+      </div>
+      <div class="pp pm-p6">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">06</div><div><div class="pc-ti">How might we</div><div class="pc-su">Turning research into design opportunities</div></div></div>
+        <p class="pc-tx">Each question came directly from a pattern in the research data, not invented in a workshop.</p></div>
+        <ul class="hmw-ul">
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we reduce decision fatigue in daily study planning so students do not have to think about what to do next?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we create a system that guides users through their day without requiring them to build discipline from scratch?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we integrate mental wellbeing into the preparation experience so it feels like support, not a separate product?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we simplify navigation across multiple modules so the app feels like one coherent experience?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we make quant feel less intimidating for students who have already convinced themselves they are bad at it?</li>
+        </ul>
+      </div>
+      <div class="pp pm-p7">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">07</div><div><div class="pc-ti">Feature ideation</div><div class="pc-su">From insights to product decisions</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">Every feature was tied back to a specific research insight. Nothing was added because it felt like a good idea, only because a user behaviour or pain point demanded it.</p></div>
+        <div class="fg">
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Diagnostic test</div><div class="fd">Starting point for every user. Builds a personalised baseline before recommending anything.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Smart study planner</div><div class="fd">Auto-generated daily plan based on diagnostics and exam date. No manual planning required.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Daily task dashboard</div><div class="fd">Tasks are pre-decided. User opens app and starts, no decisions needed.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Mock tests and analysis</div><div class="fd">Full-length mocks with sectional breakdowns and weak area identification.</div></div>
+          <div class="fc d"><span class="ft ft-d">Differentiator</span><div class="fn">1-on-1 mentor sessions</div><div class="fd">Live sessions with mentors who have cleared CAT. Strategy, motivation, quant doubt-solving, all in one place.</div></div>
+          <div class="fc d"><span class="ft ft-d">Differentiator</span><div class="fn">Therapy and wellbeing</div><div class="fd">Access to counsellors during high-stress periods. No other prep platform offers this.</div></div>
+        </div>
+      </div>
+      <div class="pp pm-p8">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">08</div><div><div class="pc-ti">Information architecture</div><div class="pc-su">How the platform is structured</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">The IA was designed to feel like four clear rooms, not a drawer of tabs. Each module has a single job and does not bleed into another.</p></div>
+        <div class="iag">
+          <div class="iam"><div class="iam-ico">&#11042;</div><div class="iam-n">Dashboard</div><div class="iam-i">Daily plan<br>Task list<br>Streak tracker<br>Mood check-in<br>AI nudges</div></div>
+          <div class="iam"><div class="iam-ico">&#128197;</div><div class="iam-n">Planner</div><div class="iam-i">Study roadmap<br>Milestones<br>Adaptive replanning<br>Weak area schedule<br>Exam countdown</div></div>
+          <div class="iam"><div class="iam-ico">&#128221;</div><div class="iam-n">Test management</div><div class="iam-i">Mock tests<br>Sectional practice<br>Post-test analysis<br>Accuracy trends<br>Time data</div></div>
+          <div class="iam"><div class="iam-ico">&#128200;</div><div class="iam-n">Analytics</div><div class="iam-i">Performance tracking<br>Benchmarking<br>Weak topic heatmap<br>Time-on-task<br>Improvement rate</div></div>
+        </div>
+        <div class="diff-b"><div class="diff-ico">&#9825;</div><div><div class="diff-t">Wellbeing &mdash; the fifth module</div><div class="diff-d">Wellbeing sits alongside these four as a primary navigation item. Students access 1-on-1 mentor sessions and licensed counsellors the same way they access a mock test. This is what no other platform does.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confid"><div class="confid-t">Personal project, not affiliated with EY. Full case study and Figma file available on request.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<!-- ═══ CS: CENT ═══ -->
+<section class="pg" id="cs-cent">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">Case Study 02 &middot; Concept project</div>
+  <h1 class="cs-h1">Cent &mdash; Financial Management App</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">AI UX, FinTech, Concept</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma</div></div>
+    <div><div class="cs-ml">Project</div><div class="cs-mv">Concept project</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">Cent started from a frustration I think a lot of people have. You spend money on UPI all day, get SMS alerts you immediately forget, and then feel vaguely guilty at the end of the month without knowing where it all went. I wanted to design something that tracked your spending without you having to think about it. The whole project was built around one idea: what if financial awareness was just something that happened, rather than something you had to do?</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>The notification-based 1-tap categorisation was the core interaction. You never need to open the app to log a transaction, it happens from the notification in 2 seconds</li>
+    <li>SMS interception was the key decision that made everything else possible. India runs on UPI and SMS alerts, so intercepting that moment is where the habit can actually form</li>
+    <li>I spent a lot of time on the AI prediction flow. It needed to start feeling useful quickly, not after weeks of training. The goal was 60% accuracy on day one, 90% plus after two weeks</li>
+    <li>Budget tracking updates live because end-of-month reviews do not change behaviour. Seeing you are 80% through your food budget on the 20th of the month does</li>
+    <li>The insights section was designed around patterns, not totals. Nobody changes their spending because they see a number. They change it when they see they spend 40% more every weekend</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">85%</div><div class="ci-l">Less manual<br>data entry</div></div>
+    <div class="ci"><div class="ci-v">3x</div><div class="ci-l">Daily interaction<br>vs other apps</div></div>
+    <div class="ci"><div class="ci-v">&lt;30%</div><div class="ci-l">Drop-off vs 70%<br>industry average</div></div>
+  </div>
+  <div class="cs-sec">Live prototype</div>
+  <a class="live-link" href="https://www.figma.com/make/H6bUPKp0fc43Ju2kxaSQCt/Financial-Management-App?fullscreen=1&t=DVYcsL1mslJcoffo-1" target="_blank">
+    <div><div class="ll-t">View prototype in Figma &#8599;</div><div class="ll-s">Financial management app UI</div></div>
+    <div style="font-family:var(--mo);font-size:14px;color:var(--mu)">&#8599;</div>
+  </a>
+
+  <!-- CENT TABS (pure CSS, radio buttons) -->
+  <input class="tab-radio" type="radio" name="ct" id="ct1" checked>
+  <input class="tab-radio" type="radio" name="ct" id="ct2">
+  <input class="tab-radio" type="radio" name="ct" id="ct3">
+  <input class="tab-radio" type="radio" name="ct" id="ct4">
+  <input class="tab-radio" type="radio" name="ct" id="ct5">
+  <input class="tab-radio" type="radio" name="ct" id="ct6">
+  <input class="tab-radio" type="radio" name="ct" id="ct7">
+  <input class="tab-radio" type="radio" name="ct" id="ct8">
+  <input class="tab-radio" type="radio" name="ct" id="ct9">
+  <div class="proc-wrap">
+    <div class="proc-title">UX thinking process</div>
+    <div class="proc-tabs ct-tabs-row">
+      <label class="pt" for="ct1">Introduction</label>
+      <label class="pt" for="ct2">Problem</label>
+      <label class="pt" for="ct3">Research</label>
+      <label class="pt" for="ct4">Personas</label>
+      <label class="pt" for="ct5">User journey</label>
+      <label class="pt" for="ct6">HMW</label>
+      <label class="pt" for="ct7">Features</label>
+      <label class="pt" for="ct8">IA</label>
+      <label class="pt" for="ct9">Impact</label>
+    </div>
+    <div class="ct-body">
+      <div class="pp ct-p1">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">01</div><div><div class="pc-ti">Introduction</div><div class="pc-su">What Cent is and why I built it</div></div></div>
+        <p class="pc-tx">Cent started from a frustration I think a lot of people have. You spend money on UPI all day, get SMS alerts you immediately forget, and then feel vaguely guilty at the end of the month without knowing where it all went. I wanted to design something that tracked your spending without you having to think about it.</p>
+        <p class="pc-tx" style="margin-top:12px">Most expense tracking apps I looked at made the problem worse by adding more steps. Log in, find the add transaction button, fill in amount, category, account, save. By that point you have already forgotten the context. I wanted to design something where <b>being financially aware required almost no effort at all.</b></p></div>
+        <div class="diff-b"><div class="diff-ico">&#162;</div><div><div class="diff-t">The core idea</div><div class="diff-d">Cent turns financial tracking from a manual task into an ambient behaviour. You spend, it notices, you tap once, it learns. Over time you do not even need to tap, it just knows.</div></div></div>
+      </div>
+      <div class="pp ct-p2">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">02</div><div><div class="pc-ti">Problem</div><div class="pc-su">Why existing fintech apps fail Indian users</div></div></div>
+        <p class="pc-tx">The issue is not that people do not want to track their spending. Most people I spoke to genuinely wanted to be more aware of where their money was going. The issue is that every existing solution required effort at exactly the wrong moment, right after you have just paid for something and want to move on.</p></div>
+        <div class="ig">
+          <div class="ic"><div class="ic-ico">&#9997;</div><div class="ic-t">Manual effort barrier</div><div class="ic-d">Users must manually enter or verify transactions, leading to drop-offs within 5 to 7 days. The habit never forms.</div></div>
+          <div class="ic"><div class="ic-ico">&#128247;</div><div class="ic-t">Fragmented financial view</div><div class="ic-d">Bank apps, UPI apps, and credit cards operate in silos. There is no single place to see the full picture.</div></div>
+          <div class="ic"><div class="ic-ico">&#128336;</div><div class="ic-t">Delayed awareness</div><div class="ic-d">Spending gets reviewed at month-end, when it is too late to change behaviour. Real-time feedback is missing.</div></div>
+          <div class="ic"><div class="ic-ico">&#128200;</div><div class="ic-t">Low retention</div><div class="ic-d">Most users abandon expense tracking within a week. The apps treat tracking as a feature, not a habit.</div></div>
+        </div>
+      </div>
+      <div class="pp ct-p3">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">03</div><div><div class="pc-ti">Research</div><div class="pc-su">Behavioural and India-specific insights</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">I looked at two things in research: how people actually behave around money day-to-day, and what is specific to the Indian context that most expense apps are completely ignoring.</p></div>
+        <div class="ig">
+          <div class="ic"><div class="ic-ico">&#129504;</div><div class="ic-t">Recall drops fast</div><div class="ic-d">Users remember spending best immediately after a transaction. After 24 to 48 hours, recall accuracy drops significantly.</div></div>
+          <div class="ic"><div class="ic-ico">&#128336;</div><div class="ic-t">2 to 3 step limit</div><div class="ic-d">Users avoid apps that require more than 2 to 3 steps per action. Any more and the habit breaks.</div></div>
+          <div class="ic"><div class="ic-ico">&#127470;&#127475;</div><div class="ic-t">UPI dependence</div><div class="ic-d">India runs on UPI, but no expense app reliably syncs UPI transactions automatically. That is the gap.</div></div>
+          <div class="ic"><div class="ic-ico">&#128241;</div><div class="ic-t">SMS as awareness layer</div><div class="ic-d">Users depend on SMS alerts for transaction awareness. This is a moment Cent can intercept rather than replace.</div></div>
+        </div>
+      </div>
+      <div class="pp ct-p4">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">04</div><div><div class="pc-ti">Personas</div><div class="pc-su">Two distinct user types with different needs</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">Two personas came out of the research pretty clearly. Both wanted the same outcome, financial clarity, but their relationship with effort was completely different. Riya would use the app if it was fast enough. Aman would only use it if it was invisible.</p>
+        <div class="pg3" style="grid-template-columns:1fr 1fr">
+          <div class="pgc"><div class="pgl">Riya, 26 &mdash; Conscious Spender</div><div class="pgi" style="margin-bottom:8px">Uses UPI daily. Wants to control spending but forgets to track. Motivated but inconsistent.</div><div style="font-family:var(--mo);font-size:9px;color:var(--gr)">Needs: quick, low-effort categorisation</div></div>
+          <div class="pgc"><div class="pgl">Aman, 30 &mdash; Passive Tracker</div><div class="pgi" style="margin-bottom:8px">Uses credit cards plus UPI. Wants insights but hates manual work. Checks finance apps rarely.</div><div style="font-family:var(--mo);font-size:9px;color:var(--gr)">Needs: automation and smart summaries</div></div>
+        </div></div>
+      </div>
+      <div class="pp ct-p5">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">05</div><div><div class="pc-ti">User journey</div><div class="pc-su">Before and after Cent</div></div></div>
+        <p class="pc-tx" style="margin-bottom:16px">Mapping the current journey made it obvious where the problem was. It was not that people did not care, it was that the window between spending and awareness was too wide. By the time someone opened a tracking app, the moment had passed and the motivation had gone with it.</p></div>
+        <div class="note-lbl">Current journey (painful)</div>
+        <div class="jflow" style="margin-bottom:20px">
+          <div class="js"><div class="js-n">Step 1</div><div class="js-t">Transaction</div><div class="js-d">UPI or card payment made.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Step 2</div><div class="js-t">SMS alert</div><div class="js-d">Notification arrives, user reads it.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Step 3</div><div class="js-t">Ignores</div><div class="js-d">Does not open tracking app. Too much effort.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js"><div class="js-n">Step 4</div><div class="js-t">Forgets</div><div class="js-d">24 to 48 hours later, recall is gone.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js bad"><div class="js-n">Result</div><div class="js-t">Month-end guilt</div><div class="js-d">No action taken. Cycle repeats.</div></div>
+        </div>
+        <div class="note-lbl" style="color:var(--gr)">Cent journey (redesigned)</div>
+        <div class="jflow">
+          <div class="js"><div class="js-n">Step 1</div><div class="js-t">Transaction</div><div class="js-d">UPI or card payment made.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js opp"><div class="js-n">Step 2</div><div class="js-t">Smart notification</div><div class="js-d">Cent intercepts SMS, sends smart nudge.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js opp"><div class="js-n">Step 3</div><div class="js-t">1-tap categorise</div><div class="js-d">User taps once from the notification. Done.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js opp"><div class="js-n">Step 4</div><div class="js-t">AI learns</div><div class="js-d">App predicts future categories automatically.</div><div class="js-ar">&#8594;</div></div>
+          <div class="js opp"><div class="js-n">Result</div><div class="js-t">Real-time insights</div><div class="js-d">Awareness builds passively. No effort needed.</div></div>
+        </div>
+      </div>
+      <div class="pp ct-p6">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">06</div><div><div class="pc-ti">How might we</div><div class="pc-su">Design opportunities from research</div></div></div>
+        <p class="pc-tx">Each question came from a specific user behaviour pattern observed in research.</p></div>
+        <ul class="hmw-ul">
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we reduce friction in expense tracking to near zero so users never feel the need to log manually?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we help users build financial awareness without requiring any active effort on their part?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we use real-time context, like the moment right after a transaction, to improve the accuracy of categorisation?</li>
+          <li class="hmw-li"><span class="hmw-q">&ldquo;</span>How might we design for habit formation rather than just feature adoption?</li>
+        </ul>
+      </div>
+      <div class="pp ct-p7">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">07</div><div><div class="pc-ti">Features</div><div class="pc-su">Core and advanced, all tied to research</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">The feature list was built by going through every step in the painful journey and asking what would need to exist to make that step disappear. Anything that added effort was cut or pushed to advanced.</p></div>
+        <div class="fg">
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Real-time transaction detection</div><div class="fd">Detects UPI, card, and SMS transactions the moment they happen. No manual input needed.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">1-tap notification categorisation</div><div class="fd">User categorises directly from the notification. The entire action takes 2 seconds.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">AI category prediction</div><div class="fd">Learns from user behaviour and starts predicting categories automatically within two weeks.</div></div>
+          <div class="fc"><span class="ft ft-c">Core</span><div class="fn">Budget tracking with live updates</div><div class="fd">Budget progress updates in real time. Users see where they stand today, not at month-end.</div></div>
+          <div class="fc d"><span class="ft ft-d">Advanced</span><div class="fn">Behaviour-based insights</div><div class="fd">Patterns like spending 40% more on weekends that actually change behaviour. Not just raw totals.</div></div>
+          <div class="fc d"><span class="ft ft-d">Advanced</span><div class="fn">Bulk categorisation and undo</div><div class="fd">For missed transactions, batch categorise in one go. Undo any mistake without friction.</div></div>
+        </div>
+      </div>
+      <div class="pp ct-p8">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">08</div><div><div class="pc-ti">Information architecture</div><div class="pc-su">Four clear layers, one coherent system</div></div></div>
+        <p class="pc-tx" style="margin-bottom:14px">The navigation was designed around the assumption that most users will only ever look at the home screen. If the home screen answers how am I doing today, most people do not need to go anywhere else. Everything else exists for users who want to go deeper.</p></div>
+        <div class="iag">
+          <div class="iam"><div class="iam-ico">&#127968;</div><div class="iam-n">Home</div><div class="iam-i">Spending overview<br>Recent transactions<br>Quick categorise<br>Budget status<br>Smart nudges</div></div>
+          <div class="iam"><div class="iam-ico">&#127358;</div><div class="iam-n">Budget</div><div class="iam-i">Category tracking<br>Live progress<br>Custom limits<br>Overspend alerts<br>Monthly reset</div></div>
+          <div class="iam"><div class="iam-ico">&#128202;</div><div class="iam-n">Insights</div><div class="iam-i">Behavioural analytics<br>Spending patterns<br>Trend comparisons<br>AI summaries<br>Habit score</div></div>
+          <div class="iam"><div class="iam-ico">&#128100;</div><div class="iam-n">Profile</div><div class="iam-i">Account linking<br>UPI and card setup<br>Custom categories<br>Notification prefs<br>Privacy settings</div></div>
+        </div>
+      </div>
+      <div class="pp ct-p9">
+        <div class="pc"><div class="pc-hd"><div class="pc-num">09</div><div><div class="pc-ti">Impact</div><div class="pc-su">Estimated product outcomes, conceptual but grounded</div></div></div>
+        <p class="pc-tx">These are estimated numbers based on the behavioural research, comparable fintech app data I found publicly, and what I would realistically expect given the specific friction points Cent removes.</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <div class="ic"><div class="ic-ico">&#9889;</div><div class="ic-t">Efficiency</div><div style="margin-top:8px"><div style="font-family:var(--mo);font-size:12px;color:var(--gr);margin-bottom:4px">85% less manual data entry</div><div style="font-family:var(--mo);font-size:11px;color:var(--mu)">Categorisation: 30 sec down to 2 sec</div></div></div>
+          <div class="ic"><div class="ic-ico">&#128200;</div><div class="ic-t">Engagement</div><div style="margin-top:8px"><div style="font-family:var(--mo);font-size:12px;color:var(--gr);margin-bottom:4px">3x daily interaction vs other apps</div><div style="font-family:var(--mo);font-size:11px;color:var(--mu)">Notification response rate up 60 to 70%</div></div></div>
+          <div class="ic"><div class="ic-ico">&#129504;</div><div class="ic-t">Behaviour change</div><div style="margin-top:8px"><div style="font-family:var(--mo);font-size:12px;color:var(--gr);margin-bottom:4px">Tracking: 5 days to 20+ days per month</div><div style="font-family:var(--mo);font-size:11px;color:var(--mu)">Overspending reduced by 18 to 25%</div></div></div>
+          <div class="ic"><div class="ic-ico">&#129302;</div><div class="ic-t">AI accuracy</div><div style="margin-top:8px"><div style="font-family:var(--mo);font-size:12px;color:var(--gr);margin-bottom:4px">60% on day one, 90%+ after two weeks</div><div style="font-family:var(--mo);font-size:11px;color:var(--mu)">Improves passively as the user keeps using it</div></div></div>
+        </div>
+        <div class="diff-b" style="margin-top:12px"><div class="diff-ico">&#128201;</div><div><div class="diff-t">Drop-off</div><div class="diff-d">Most budgeting apps lose around 70% of their users in the first week. That number is almost entirely driven by the effort of manual logging. Cent targets under 30% drop-off by removing that effort at the source.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confid"><div class="confid-t">Self-initiated concept project. Figma file and full case study available on request.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<!-- ═══ CS: EY GDS PROJECTS ═══ -->
+<section class="pg" id="cs-ey0">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">01 / 05 &middot; EY GDS India LLP</div>
+  <h1 class="cs-h1">GenAI Product Suite</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">AI Tool Design</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, FigJam, EY Design System</div></div>
+    <div><div class="cs-ml">Company</div><div class="cs-mv">EY GDS India LLP</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">This was probably the most challenging project I have worked on. I designed five AI tools from scratch including an interview guide generator, project charter builder, transaction analysis tool, value creation suite, and a diligence copilot. Each one had its own use case and user type, but they all shared the same core challenge: how do you design an interface where the main output is generated by an AI and the user needs to trust it, review it, and act on it?</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>I designed a dual-view project list after noticing that consultants switch context a lot and needed a way to orient themselves quickly without extra clicks</li>
+    <li>The prompt and review flow went through several iterations. Early versions felt like a black box so I added inline confidence signals and clearer review states</li>
+    <li>The real-time Q and A feature needed to feel conversational without losing the enterprise context</li>
+    <li>Export was treated as a workflow step, not an afterthought. Users needed formats their clients were already using</li>
+    <li>Worked within the EY design system throughout, which kept things consistent but required creative problem solving within constraints</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">5</div><div class="ci-l">AI tools<br>from scratch</div></div>
+    <div class="ci"><div class="ci-v">0 to 1</div><div class="ci-l">Full suite<br>shipped</div></div>
+    <div class="ci"><div class="ci-v">Enterprise</div><div class="ci-l">Decision support<br>at scale</div></div>
+  </div>
+  <div class="confid"><div class="confid-t">I worked on this at EY GDS India LLP. Confidential so I cannot share screens, but happy to walk through the process on a call.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<section class="pg" id="cs-ey1">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">02 / 05 &middot; EY GDS India LLP</div>
+  <h1 class="cs-h1">Health Claims STP Agent</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">AI Tool, Healthcare</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, EY Design System</div></div>
+    <div><div class="cs-ml">Company</div><div class="cs-mv">EY GDS India LLP</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">Health insurance claims reviewers process a huge number of cases every day, and the existing workflow made it hard to know where to focus. I was brought in to design a straight-through processing interface that surfaced the most urgent claims immediately. The core question I kept coming back to was: what does a reviewer need to see in the first three seconds?</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>Designed a risk-tiered row system where high-risk claims visually stand out before the user even starts reading</li>
+    <li>Replaced dense data tables with a layout that prioritised the action the reviewer needed to take, not just the information available</li>
+    <li>Ran through several versions of the claim detail view to find the right balance between context and scannability</li>
+    <li>The whole thing was designed to work under high cognitive load, since reviewers process cases at a fast pace for long stretches</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">Faster</div><div class="ci-l">Claim review<br>time</div></div>
+    <div class="ci"><div class="ci-v">Risk first</div><div class="ci-l">High priority<br>immediately visible</div></div>
+    <div class="ci"><div class="ci-v">Less noise</div><div class="ci-l">Cleaner signal<br>to action ratio</div></div>
+  </div>
+  <div class="confid"><div class="confid-t">I worked on this at EY GDS India LLP. Confidential so I cannot share screens, but happy to walk through the process on a call.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<section class="pg" id="cs-ey2">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">03 / 05 &middot; EY GDS India LLP</div>
+  <h1 class="cs-h1">Sales Dashboard &mdash; CPG</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">Analytics, Dashboard Design</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, EY Design System</div></div>
+    <div><div class="cs-ml">Company</div><div class="cs-mv">EY GDS India LLP</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">A performance tracking dashboard for a CPG sales team. What made this interesting was that two very different types of users, field reps and strategy managers, were looking at the same data but for completely different reasons. The design challenge was building one dashboard that served both without confusing either.</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>Spent time early on mapping out what each user type actually cared about before touching any layouts</li>
+    <li>Cohort analysis was designed so the patterns were visible even to someone who does not think in statistics</li>
+    <li>Daily metrics included contextual benchmarks so numbers felt meaningful rather than just floating values</li>
+    <li>KPI hierarchy was rearranged multiple times based on feedback from both user types until the priorities felt right</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">2 users</div><div class="ci-l">One dashboard<br>that serves both</div></div>
+    <div class="ci"><div class="ci-v">Cohort</div><div class="ci-l">Readable without<br>statistical training</div></div>
+    <div class="ci"><div class="ci-v">Action</div><div class="ci-l">Every number<br>points somewhere</div></div>
+  </div>
+  <div class="confid"><div class="confid-t">I worked on this at EY GDS India LLP. Confidential so I cannot share screens, but happy to walk through the process on a call.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<section class="pg" id="cs-ey3">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">04 / 05 &middot; EY GDS India LLP</div>
+  <h1 class="cs-h1">Benchmarking Tool</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">Enterprise, Data UX</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, EY Design System</div></div>
+    <div><div class="cs-ml">Company</div><div class="cs-mv">EY GDS India LLP</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">This one started with a clear problem: users could find data in the tool but they could not easily do anything with it. The benchmarking workflows also had data security requirements, so I added locked file states and access-controlled uploads as part of the redesign.</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>Rebuilt the information architecture from scratch after mapping what users actually needed access to first</li>
+    <li>Access-controlled upload flows were designed to feel secure without adding unnecessary friction</li>
+    <li>Reduced the number of steps between seeing a benchmarking result and being able to act on it</li>
+    <li>Tested multiple navigation approaches before landing on one that worked consistently</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">Rebuilt IA</div><div class="ci-l">From scratch<br>based on real usage</div></div>
+    <div class="ci"><div class="ci-v">Fewer steps</div><div class="ci-l">Data to<br>action faster</div></div>
+    <div class="ci"><div class="ci-v">Secure</div><div class="ci-l">Access-controlled<br>uploads</div></div>
+  </div>
+  <div class="confid"><div class="confid-t">I worked on this at EY GDS India LLP. Confidential so I cannot share screens, but happy to walk through the process on a call.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+<section class="pg" id="cs-ey4">
+<div class="cs-hdr">
+  <a class="back-a" href="#pg-home">&#8592; back to work</a>
+  <div class="cs-eye">05 / 05 &middot; EY GDS India LLP</div>
+  <h1 class="cs-h1">Margin &amp; Portfolio Analysis Tool</h1>
+  <div class="cs-meta">
+    <div><div class="cs-ml">Role</div><div class="cs-mv">UI/UX Designer</div></div>
+    <div><div class="cs-ml">Type</div><div class="cs-mv">Finance, KPI Dashboards</div></div>
+    <div><div class="cs-ml">Tools</div><div class="cs-mv">Figma, EY Design System</div></div>
+    <div><div class="cs-ml">Company</div><div class="cs-mv">EY GDS India LLP</div></div>
+  </div>
+</div>
+<div class="cs-body">
+  <div class="cs-sec">Overview</div>
+  <p class="cs-txt">A cross-business-unit analysis tool used at strategy and CFO level. The data involved multiple business units, margin types, and overhead allocations, all of which needed to be comparable side by side without requiring constant view-switching.</p>
+  <div class="cs-sec">Key design decisions</div>
+  <ul class="cs-ul">
+    <li>Designed bar graphs and KPI cards that let users compare across business units at a glance</li>
+    <li>Overhead allocation was surfaced as a primary metric rather than buried in secondary tables</li>
+    <li>Colour encoding was used deliberately to signal performance against targets without needing the user to check a legend</li>
+    <li>Kept the layout intentionally restrained so the numbers could breathe</li>
+  </ul>
+  <div class="cs-sec">Impact</div>
+  <div class="cs-impact">
+    <div class="ci"><div class="ci-v">C-suite</div><div class="ci-l">Designed for<br>executive use</div></div>
+    <div class="ci"><div class="ci-v">Multi-BU</div><div class="ci-l">Side by side<br>comparison</div></div>
+    <div class="ci"><div class="ci-v">Cleaner</div><div class="ci-l">Than the<br>previous tables</div></div>
+  </div>
+  <div class="confid"><div class="confid-t">I worked on this at EY GDS India LLP. Confidential so I cannot share screens, but happy to walk through the process on a call.</div></div>
+</div>
+<div class="footer"><div class="fl">2026 &middot; Rohit Kumar</div><div class="fr"><a class="flink" href="#pg-home">Back to work</a></div></div>
+</section>
+
+</body>
+</html>
